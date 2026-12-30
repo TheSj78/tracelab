@@ -38,13 +38,13 @@ The signature demo is a simulated $50 refund that accidentally pays out twice. V
 
 ## Milestone Summary
 
-Current active milestone: **M01**
+Current active milestone: **M01 verified — awaiting review before M02**
 
 Statuses: `TODO` | `IN PROGRESS` | `BLOCKED` | `VERIFIED`
 
 | ID | Outcome | Status | Evidence | Next Action |
 | --- | --- | --- | --- | --- |
-| M01 | Make the double refund happen and fix it | IN PROGRESS | Pending implementation | Build M01 vertical slice and verify |
+| M01 | Make the double refund happen and fix it | VERIFIED | `docs/VERIFICATION.md` (M01), `docs/screenshots/m01/` | User review; start M02 only when authorized |
 | M02 | Explain the failure visually | TODO | — | Wait for M01 review |
 | M03 | Make experiments reproducible | TODO | — | After M02 |
 | M04 | Prove the engine generalizes | TODO | — | After M03 |
@@ -66,18 +66,18 @@ Statuses: `TODO` | `IN PROGRESS` | `BLOCKED` | `VERIFIED`
 ## Milestone Checklists
 
 ### M01 — Make the double refund happen and fix it
-- [ ] Durable project docs created (`AGENTS.md`, `PLAN.md`, `HANDOFF.md`, `README.md`, `docs/DECISIONS.md`, `docs/VERIFICATION.md`).
-- [ ] Minimal Next.js static export + strict TypeScript + Vitest + Playwright setup.
-- [ ] UI shows TraceLab, `"Simulated"` badge, selected order, `$50` requested, enabled post-commit timeout toggle, retry-policy selector (`"Blind retry"` default), prominent `"Run scenario"` button, `"Reset"` button, and honest ready state before a run.
-- [ ] In-memory service with integer-cent money + currency, idempotency deduplication, conflict rejection on mismatched payload, clean fixture reset, and unrelated record preservation.
-- [ ] Two retry policies: `"Blind retry"` (fresh key) and `"Retry with same key"` (stable key).
-- [ ] Ordered, versioned event log separating agent observations from internal service events and evaluator checks.
-- [ ] Independent ledger evaluator verifying target order, currency, amount, effect count, and unchanged unrelated records; missing evidence yields `"Unknown"`.
-- [ ] Plain-language verdict leading with financial outcome (`"$100 refunded · $50 requested"` on failure; `"$50 refunded · $50 requested"` and `"2 requests · 1 refund"` on safe retry), linked to supporting events.
-- [ ] Configuration change indicator so prior results cannot be mistaken for new settings.
-- [ ] Unit tests covering both policies with timeout on/off, conflicting key payloads, unchanged unrelated records, repeat runs, reset, and invalid/incomplete final ledger.
-- [ ] Standing quality gate passes (`lint`, `typecheck`, `test`, `build`, `test:e2e`) and desktop/mobile screenshots inspected.
-- [ ] No graph library, workers, SQL, imports, accounts, animation system, or second scenario yet.
+- [x] Durable project docs created (`AGENTS.md`, `PLAN.md`, `HANDOFF.md`, `README.md`, `docs/DECISIONS.md`, `docs/VERIFICATION.md`).
+- [x] Minimal Next.js static export + strict TypeScript + Vitest + Playwright setup.
+- [x] UI shows TraceLab, `"Simulated"` badge, selected order, `$50` requested, enabled post-commit timeout toggle, retry-policy selector (`"Blind retry"` default), prominent `"Run scenario"` button, `"Reset"` button, and honest ready state before a run.
+- [x] In-memory service with integer-cent money + currency, idempotency deduplication, conflict rejection on mismatched payload, clean fixture reset, and unrelated record preservation.
+- [x] Two retry policies: `"Blind retry"` (fresh key) and `"Retry with same key"` (stable key).
+- [x] Ordered, versioned event log separating agent observations from internal service events and evaluator checks.
+- [x] Independent ledger evaluator verifying target order, currency, amount, effect count, and unchanged unrelated records; missing evidence yields `"Unknown"`.
+- [x] Plain-language verdict leading with financial outcome (`"$100 refunded · $50 requested"` on failure; `"$50 refunded · $50 requested"` and `"2 requests · 1 refund"` on safe retry), linked to supporting events.
+- [x] Configuration change indicator so prior results cannot be mistaken for new settings.
+- [x] Unit tests covering both policies with timeout on/off, conflicting key payloads, unchanged unrelated records, repeat runs, reset, and invalid/incomplete final ledger.
+- [x] Standing quality gate passes (`lint`, `typecheck`, `test`, `build`, `test:e2e`) and desktop/mobile screenshots inspected.
+- [x] No graph library, workers, SQL, imports, accounts, animation system, or second scenario yet.
 
 ### M02 — Explain the failure visually
 - [ ] Interactive sequence diagram or execution graph with agent, service, and ledger lanes showing committed write, lost reply, retry, and final state.

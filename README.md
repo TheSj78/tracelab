@@ -4,11 +4,18 @@ TraceLab is a browser-based debugger for agents that call tools. It helps develo
 
 ## Status
 
-**In development — Milestone 01 (Refund Double-Payout Vertical Slice).**
+**Milestone 01 verified — awaiting review before Milestone 02.**
 
 ### Planned & Shipped Separation
 
-- **Shipped today:** Updating during M01 implementation (see `HANDOFF.md` and `PLAN.md`).
+- **Shipped today (M01):**
+  - Direct-to-workspace simulated refund double-payout scenario (`ORD-4821`, `$150.00 USD` paid, `$50.00 USD` requested refund, unrelated `ORD-4819` control record).
+  - Real in-memory refund service with integer-cent currency storage, idempotency deduplication, and `409` conflict rejection on mismatched key payload reuse.
+  - Two retry policies (`Blind retry` and `Retry with same key`) and post-commit timeout toggle.
+  - Ordered, versioned event log separating `Agent` observations, internal `Service` writes/faults, and `Evaluator` checks.
+  - Independent ledger evaluator with Expected vs Observed table, linked event jumps, and `Unknown` status when evidence is missing.
+  - Stale-configuration warning banner so previous results are never mistaken for changed settings.
+  - Full standing quality gate (`lint`, `typecheck`, `test`, `build`, `serve`, `test:e2e`) with strict desktop/mobile viewport checks.
 - **Planned (M02–M10):** Visual sequence diagram and playback (M02), reproducible fault presets and policy comparison (M03), calendar scheduling scenario (M04), local JSON trace import/export (M05), IndexedDB history (M06), Web Worker batch runs (M07), optional PGlite SQL sandbox (M08), Python example and benchmarks (M09), portfolio release polish (M10).
 
 ## Prerequisites
